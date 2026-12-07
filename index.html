@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111318">
+    <title>Workout Watch Preview</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.mjs"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">CONNECT IQ · INTERACTION PREVIEW</p>
+        <h1>Workout screen</h1>
+        <p class="intro">A five-line workout view, sized for either Descent Mk3i display.</p>
+      </header>
+
+      <div class="preview-layout">
+        <section class="device-column" aria-label="Watch screen preview">
+          <div class="watch-frame" id="watch-frame" data-size="43">
+            <div class="watch-screen" aria-label="Workout metrics">
+              <div class="watch-line heart-line" aria-label="Heart rate">
+                <span class="heart-icon" aria-hidden="true">♥</span>
+                <span id="heart-rate">132</span>
+                <span class="unit">bpm</span>
+              </div>
+
+              <div class="watch-line timer-line" aria-label="Workout time or rest time and active calories">
+                <div class="timer-metric">
+                  <span class="metric-caption" id="timer-caption">ELAPSED</span>
+                  <strong id="timer-value">12:34</strong>
+                </div>
+                <div class="calorie-metric">
+                  <strong id="calories">86</strong>
+                  <span class="unit">CAL</span>
+                </div>
+              </div>
+
+              <div class="watch-line exercise-line" id="exercise-name">Barbell Back Squat</div>
+
+              <div class="watch-line target-line" aria-label="Goal weight and reps">
+                <strong id="goal-weight">185 lb</strong>
+                <span class="target-divider" aria-hidden="true">·</span>
+                <span>Goal <strong id="goal-reps">8 reps</strong></span>
+              </div>
+
+              <div class="watch-line set-line" id="set-number">Set 2 of 4</div>
+            </div>
+          </div>
+
+          <p class="device-caption">
+            <span class="demo-indicator" aria-hidden="true"></span>
+            Simulated metrics · not connected to a watch
+          </p>
+        </section>
+
+        <section class="controls" aria-labelledby="controls-title">
+          <div class="size-control">
+            <h2 id="controls-title">Preview controls</h2>
+            <p class="control-description">Choose a display size, then try the workout flow.</p>
+            <div class="size-options" role="group" aria-label="Mk3i display size">
+              <button class="size-option is-selected" type="button" data-size="43" aria-pressed="true">
+                43 mm <span>390 × 390</span>
+              </button>
+              <button class="size-option" type="button" data-size="51" aria-pressed="false">
+                51 mm <span>454 × 454</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flow-control">
+            <p class="flow-label">WATCH ACTION</p>
+            <button class="primary-button" id="primary-action" type="button">Log set &amp; start rest</button>
+            <button class="secondary-button" id="finish-rest" type="button" hidden>Finish rest (preview)</button>
+            <p class="action-hint" id="action-hint">One press logs the planned set and starts the rest countdown.</p>
+          </div>
+
+          <p class="announcement" id="announcement" role="status" aria-live="polite">
+            Ready. Log the planned set with one press to start rest.
+          </p>
+
+          <p class="preview-note">
+            “Finish rest” is a preview-only shortcut to test the rest-complete alert without waiting.
+          </p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
